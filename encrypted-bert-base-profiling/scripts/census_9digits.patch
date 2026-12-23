@@ -1,0 +1,22 @@
+--- a/server/1_blocks/bts/src/bts.cu
++++ b/server/1_blocks/bts/src/bts.cu
+@@ -628,6 +628,10 @@
+     }
+     ~BootCensus() {
+         if (!enabled) return;
++        std::ios_base::fmtflags census_flags(std::cout.flags());
++        std::streamsize census_prec = std::cout.precision();
++        std::cout.unsetf(std::ios_base::floatfield);
++        std::cout.precision(9);
+         std::cout << "\n[boot-census] single-ct bootstraps by region (device-synced)\n";
+         for (const auto& kv : rows) {
+             const Row& r = kv.second;
+@@ -637,6 +641,8 @@
+                       << " per_boot_s=" << (r.n ? r.secs / r.n : 0.0) << "\n";
+         }
+         std::cout << std::flush;
++        std::cout.flags(census_flags);
++        std::cout.precision(census_prec);
+     }
+ };
+ inline BootCensus& census() { static BootCensus c; return c; }

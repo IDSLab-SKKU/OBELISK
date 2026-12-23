@@ -1,0 +1,8 @@
+OBELISK — LLaMA-3-8B inference over CKKS homomorphic encryption
+Copyright (C) 2026 IDSLab, Sungkyunkwan University
+
+This project's own sources are released under the same terms as the BERT code
+of this repository (encrypted-bert-base/COPYRIGHT). The vendored third-party code under
+thirdparty/ keeps its own authors and licenses (thirdparty/README.md): Phantom
+is GPLv3 (thirdparty/phantom-fhe/LICENSE), and the code taken from the public
+MOAI GPU implementation is MIT (LICENSE-MOAI).

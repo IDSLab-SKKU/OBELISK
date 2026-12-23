@@ -1,0 +1,59 @@
+OBELISK — BERT inference over CKKS homomorphic encryption
+Copyright (C) 2026 IDSLab, Sungkyunkwan University
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+Why GPLv3
+---------
+
+OBELISK links against phantom-fhe, which is GPLv3 and grants no linking
+exception. The combined work is therefore covered by the GPL, so OBELISK's own
+sources are released under the same terms.
+
+
+Third-party components
+----------------------
+
+thirdparty/phantom-fhe/
+    CUDA CKKS library, GPLv3. Upstream: encryptorion-lab/phantom-fhe.
+    Ported here on top of upstream commit 1f4a198; see its README for the
+    full provenance. License text: thirdparty/phantom-fhe/LICENSE.
+    The SEAL-compatible API extensions that the bootstrapping needs come from
+    the Phantom vendored by the public MOAI GPU implementation
+    (dtc2025ag/MOAI_GPU), MIT License, Copyright (c) 2026 Nanyang
+    Technological University. License text: LICENSE-MOAI.
+
+thirdparty/FHE-MP-CNN/
+    CKKS bootstrapping. The algorithm and the reference implementation come
+    from snu-ccl/FHE-MP-CNN (Lee et al., "Low-Complexity Deep Convolutional
+    Neural Networks on Fully Homomorphic Encryption Using Multiplexed
+    Parallel Convolutions"), itself a fork of Microsoft SEAL. The
+    CUDA/phantom-fhe port of that implementation in this tree comes from the
+    public MOAI GPU implementation (dtc2025ag/MOAI_GPU), MIT License,
+    Copyright (c) 2026 Nanyang Technological University, with this project's
+    changes. License text: LICENSE-MOAI.
+
+    NOTE: the upstream repository publishes no license file and states no
+    license terms, so the conditions for reuse of its original code are not
+    formally established. This tree is redistributed on the understanding
+    that the work is published academic software; the authors' rights are
+    acknowledged and no ownership of their contribution is claimed. Anyone
+    intending to use this component beyond research reproduction should
+    contact the upstream authors. See thirdparty/FHE-MP-CNN/README.md.
+
+server/1_blocks/{layernorm/moai_ln,gelu/moai_gelu,softmax/moai_softmax}/
+    MOAI's LayerNorm, GELU and softmax, ported from dtc2025ag/MOAI_GPU to run
+    the MOAI configuration of the step-by-step comparison. MIT License,
+    Copyright (c) 2026 Nanyang Technological University. License text:
+    LICENSE-MOAI.

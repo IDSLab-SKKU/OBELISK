@@ -1,0 +1,27 @@
+{
+ "seed": 20261014,
+ "sst2": {
+  "n_train": 8192,
+  "train_split": 67349,
+  "max_abs_preact": 17.378164291381836,
+  "max_abs_logit": 4.39923095703125
+ },
+ "qnli": {
+  "n_train": 8192,
+  "train_split": 104743,
+  "max_abs_preact": 47.89701461791992,
+  "max_abs_logit": 3.464948892593384
+ },
+ "rte": {
+  "n_train": 2490,
+  "train_split": 2490,
+  "max_abs_preact": 46.998905181884766,
+  "max_abs_logit": 2.296809196472168
+ },
+ "mrpc": {
+  "n_train": 3668,
+  "train_split": 3668,
+  "max_abs_preact": 43.206504821777344,
+  "max_abs_logit": 2.879382848739624
+ }
+}

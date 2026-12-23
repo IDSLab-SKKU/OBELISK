@@ -1,0 +1,15 @@
+{
+  "task": "qnli",
+  "checkpoint": "textattack/bert-base-uncased-QNLI",
+  "glue_subset": "qnli",
+  "fields": [
+    "question",
+    "sentence"
+  ],
+  "split": "validation",
+  "n": 256,
+  "seq_len": 128,
+  "hidden": 768,
+  "dtype": "float64",
+  "note": "embedding-only forward (client scope); encoder runs server-side"
+}

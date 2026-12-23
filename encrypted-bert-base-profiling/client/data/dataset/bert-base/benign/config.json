@@ -1,0 +1,10 @@
+{
+  "task": "benign",
+  "generator": "torch.randn",
+  "seed": 42,
+  "n": 256,
+  "seq_len": 128,
+  "hidden": 768,
+  "dtype": "float64",
+  "note": "synthetic sanity input; no checkpoint / labels"
+}

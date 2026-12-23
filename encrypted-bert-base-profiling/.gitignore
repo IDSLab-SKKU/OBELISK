@@ -1,0 +1,57 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.so
+
+# Generated data — reproducible via client/data/generator/ + encrypt_inputs.
+# npy (plaintext fixtures), ctbin (encrypted inputs) are GB-scale.
+client/data/dataset/**/*.npy
+client/data/dataset/**/*.ctbin
+
+# Keys — NEVER commit (client secret). Regenerated on first encrypt_inputs run.
+client/data/keys/*
+!client/data/keys/README.md
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor/OS noise
+.vscode/
+*.swp
+.DS_Store
+
+
+# server/data: made per machine by server/data/generator/provision.py
+server/data/*
+!server/data/generator/
+!server/data/*/
+
+
+!server/data/*
+!server/data/generator/
+
+# Server-side data: weights, plaintext oracles, runtime chain (GB-scale,
+# produced by server/data/generator/provision.py). The generators themselves
+# and the softmax exp_c tables (1.2 KB each, built from training data; README.md,
+# "Calibration tables") are tracked.
+server/data/**
+!server/data/*/
+!server/data/generator/**
+server/data/generator/__pycache__/
+!server/data/*/softmax_exp_c.npy
+# GD correction tables (73 KB each, measured on 256 training examples)
+!server/data/gd_tables/*.npy
+# Client divergence-guard bounds (dump_guard_bounds.py, training split)
+!server/data/guard_bounds.json
+# Encrypted-head tanh calibration (calibrate_tanh_window.py, training split)
+!server/data/*/tanh_window.npy
+!server/data/*/tanh_coeffs.npy
+# SM2FIX layer-2 softmax fit and factors (dump_sm2fix.py, training split)
+!server/data/sm2fix/*.txt
+# Local editor configuration
+.vscode/
+.cursor/
+# Training-batch directories of the exp_c calibration (he_calib_on_train.sh)
+server/data/*_train_b*/

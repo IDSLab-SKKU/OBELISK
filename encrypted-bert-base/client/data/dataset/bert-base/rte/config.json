@@ -1,0 +1,15 @@
+{
+  "task": "rte",
+  "checkpoint": "textattack/bert-base-uncased-RTE",
+  "glue_subset": "rte",
+  "fields": [
+    "sentence1",
+    "sentence2"
+  ],
+  "split": "validation",
+  "n": 256,
+  "seq_len": 128,
+  "hidden": 768,
+  "dtype": "float64",
+  "note": "embedding-only forward (client scope); encoder runs server-side"
+}

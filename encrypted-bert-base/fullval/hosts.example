@@ -1,0 +1,41 @@
+# Hosts file for ./run.sh fullval --hosts <file>. Keep the real one outside the repository: it is the
+# only place that names hosts. One line per GPU; whitespace-separated columns, then key=value options.
+#
+#   role     client (exactly one: draws the key set, encrypts, decrypts; holds the secret key)
+#            or worker (one GPU slot that runs the server steps with the evaluation keys only)
+#   node     a label of your choice ([A-Za-z0-9_.-]); the run directory names nodes only by it
+#   ssh      local, or user@host for ssh
+#   port     ssh port, or - for local
+#   gpu      GPU index on that node (nvidia-smi numbering)
+#   arch     CUDA architecture to build for (86 RTX 3090, 89 RTX 4090 / L40S, 90 H100, 120 RTX PRO 6000 / 5090)
+#   scratch  a directory on the node's LOCAL disk (ciphertexts, evaluation keys, builds); never a shared
+#            network file system. A worker needs about 45 GiB per slot plus 15 GiB for keys and weights
+#
+# Options:
+#   python=<path>   Python 3 on the node (client: needs numpy, torch, transformers, datasets and the
+#                   checkpoints in its Hugging Face cache; workers: any Python 3, standard library only)
+#   cmake=<path>    cmake 3.20 or newer (default: cmake on PATH)
+#   cuda=<dir>      CUDA toolkit (default /usr/local/cuda)
+#   jobs=<n>        parallel compile jobs (default 16)
+#   threads=<n>     client only: CPU threads for the fixtures and the plaintext reference (default 16)
+#   layer_s=<sec>   expected server-step time per layer, for the dispatch plan only
+#   share=1         the GPU may also run other processes (for example a large card that also serves the client):
+#                   instead of an empty GPU, each step waits for need_mib=<MiB> free (default 30000)
+#   slots=<n>       n slots on this one GPU (implies share=1)
+#   cleanup=all     after the last batch also remove the source copies and builds from this scratch (a RAM
+#                   disk, a rented host); every worker always loses this run's keys, weights and ciphertexts
+#
+# The driver re-reads this file every 30 s while a run is going: a new worker line becomes a slot once it is
+# built and holds the evaluation keys; a line removed or commented out finishes its current batch and stops.
+#
+# A rented GPU host needs only ssh, rsync, bash, nvidia-smi, a CUDA toolkit, cmake >= 3.20 (for example
+# `pip install cmake`) and Python 3: the driver copies the source, builds for the line's arch, copies and
+# verifies the evaluation keys and the weights on the host's scratch directory, and checks the GPU before
+# every batch. Inputs and outputs travel through the client, one 15 GB input at a time.
+#
+# role   node     ssh                port  gpu  arch  scratch                 options
+client   client0  local              -     0    120   /local/scratch/fullval  python=/opt/conda/envs/obelisk/bin/python
+worker   nodeA    user@192.0.2.10    22    0    89    /tmp/fullval            cmake=/opt/cmake/bin/cmake
+worker   nodeA    user@192.0.2.10    22    1    89    /tmp/fullval            cmake=/opt/cmake/bin/cmake
+worker   nodeB    user@192.0.2.11    22    0    86    /tmp/fullval            cmake=/opt/cmake/bin/cmake
+worker   rented1  root@ssh1.example.net 40022 0  89    /root/fullval           cleanup=all

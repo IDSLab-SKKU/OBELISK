@@ -1,0 +1,148 @@
+name	category	default_when_unset	in_OBELISK	ladder	read_sites
+OBELISK_ATTN_FULL_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/attention_full/src/attention_full_check.cu:139
+OBELISK_ATTN_HEAD_TRIM	PIP	on (only '0' disables)	yes	R1-R6 =0	3_models/bert/src/fused_layer.cu:589
+OBELISK_ATTN_REDERIVE	PIP	ON; "0" = dual checkpoint, residual a loaded before the timer and kept resident	yes; =0 path extended here	R1-R6 =0	test/3_models/bert/src/fused_layer_check.cu:468 test/3_models/bert/src/fused_layer_check.cu:591 test/3_models/bert/src/bert_check.cu:506 3_models/bert/src/fused_layer.cu:430
+OBELISK_BLOCK_FIXTURE	TEST_ONLY	unset; --matmul-ablation fixture dir	yes		test/1_blocks/matmul_ptct/src/matmul_ptct_check.cu:50
+OBELISK_BOOT_CENSUS	DIAG	off; per-region bootstrap count/time (device syncs)	no		1_blocks/bts/src/bts.cu:621
+OBELISK_BTS1_DC_TABLE	OPERATOR	unset	yes	all rows, R8 value	2_pipeline/attention/7_bts/src/bts_attn.cu:49
+OBELISK_BTS1_PRESCALE	OPERATOR	1.0 (no prescale)	yes	all rows, R8 value	2_pipeline/attention/attention_full/src/attention_full.cu:35 test/2_pipeline/single_layer/src/single_layer_check.cu:145 2_pipeline/attention/7_bts/src/bts_attn.cu:33 test/3_models/bert/src/fused_layer_check.cu:116 test/3_models/bert/src/fused_layer_check.cu:198 3_models/bert/src/fused_layer.cu:113 3_models/bert/src/bert_model.cu:26
+OBELISK_BTS_ATTN_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/7_bts/src/bts_attn_check.cu:125
+OBELISK_BTS_COUNT	DIAG	off (any value)	yes		1_blocks/bts/src/bts.cu:658
+OBELISK_BTS_HOST_STAGE	PIP	off; paired-BTS stream outputs staged in host memory	yes		client/src/ct_io.cu:270
+OBELISK_BTS_KEY_ADD	OTHER_OPT	off (only with BTS_KEY_PRUNE unset)	yes		1_blocks/bts/src/bts.cu:383
+OBELISK_BTS_KEY_DROP	OTHER_OPT	off (only with BTS_KEY_PRUNE unset)	yes		1_blocks/bts/src/bts.cu:367
+OBELISK_BTS_KEY_PRUNE	PIP	unset = 29-elt used-only set; "0"/"off"/"full" = full 31; v2/v3 = trace prune (keygen time)	yes	R1-R6 =0 (keygen)	1_blocks/bts/src/bts.cu:345
+OBELISK_BTS_KEY_SEED	OTHER_OPT	off (only exactly '1' enables)	yes		1_blocks/bts/src/bts.cu:455
+OBELISK_BTS_OUTPUT_POOL	PIP	off (run.sh sets 1); paired-BTS stream outputs copied to their own pool	yes	R1-R6 =0, R7-R8 =1	client/src/ct_io.cu:265
+OBELISK_BTS_PAIRED	HRC	on (only '0' disables)	yes	R1-R7 =0, R8 unset	0_primitives/complex_pairing/src/complex_pairing.cu:76
+OBELISK_BTS_PAIRED_ATTN	HRC	pairing on at BTS#1 (only '0' disables this site)	yes		2_pipeline/attention/7_bts/src/bts_attn.cu:92
+OBELISK_BTS_PAIRED_LN2	HRC	pairing on at the LN2 u-boot (only '0' disables this site)	yes		1_blocks/layernorm/bert_ln2/src/bert_ln2_l2.cu:208 1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:237
+OBELISK_BTS_PAIRED_STREAM	PIP	on (only '0' disables)	yes	R1-R6 =0	1_blocks/layernorm/bert_ln2/src/bert_ln2_l2.cu:217 1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:246 2_pipeline/attention/7_bts/src/bts_attn.cu:154
+OBELISK_BTS_PAIR_TRIM	PIP	on (only '0' disables)	yes	R1-R6 =0	1_blocks/layernorm/bert_ln2/src/bert_ln2_l2.cu:221 1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:250 2_pipeline/attention/7_bts/src/bts_attn.cu:158
+OBELISK_BTS_PRECISION	DIAG	unset; client-role precision probe file	yes		1_blocks/bts/src/bts.cu:670
+OBELISK_BTS_REAL_PROJECT	OPERATOR	off (non-empty and not '0')	yes		0_primitives/complex_pairing/src/complex_pairing.cu:68
+OBELISK_CHAIN_NLAYERS	TEST_ONLY	off/unset	yes		test/3_models/bert/src/fused_layer_check.cu:560
+OBELISK_CHAIN_TASK	TEST_ONLY	off/unset	yes		test/3_models/bert/src/fused_layer_check.cu:422 test/3_models/bert/src/fused_layer_check.cu:557
+OBELISK_CTCT_SYNC	TEST_ONLY	off/unset	yes		client/src/encrypt_inputs.cu:405 client/src/encrypt_inputs.cu:601
+OBELISK_DUMP_LN1	TEST_ONLY	off/unset	yes		test/3_models/bert/src/fused_layer_check.cu:524
+OBELISK_ELT_DUMP	DIAG	unset	yes		tp/phantom-fhe/src/evaluate.cu:140
+OBELISK_ENCODE_TEMPLATE	BASE_TEMPLATE	on (only '0' disables)	yes	R1-R3 (=0)	tp/FHE-MP-CNN/include/ckks_evaluator_parallel.cuh:518
+OBELISK_FFN_CHUNK_K	PIP	128 (non-divisor of 3072 falls back to 3072 = no chunking)	yes	R1-R6 =3072	3_models/bert/src/fused_layer.cu:349
+OBELISK_FFN_CHUNK_TRIM	PIP	on (only '0' disables)	yes	R1-R6 =0	test/3_models/bert/src/bert_check.cu:800 3_models/bert/src/fused_layer.cu:731
+OBELISK_FFN_GELU_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/ffn/2_gelu/src/ffn_gelu_check.cu:152
+OBELISK_FFN_INTERMEDIATE_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/ffn/1_intermediate/src/ffn_intermediate_check.cu:305
+OBELISK_FFN_OUTPUT_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/ffn/3_final/src/ffn_final_check.cu:321
+OBELISK_FFN_REDERIVE	PIP	on (only '0' disables); forced on under INHERITED	yes	R1-R6 =0	3_models/bert/src/fused_layer.cu:684
+OBELISK_FUSED_ACC_IN_PLACE	PIP	on (only '0' disables)	yes	R1-R6 =0	test/3_models/bert/src/bert_check.cu:799 3_models/bert/src/fused_layer.cu:144
+OBELISK_FUSED_HEADS_PER_ITER	PIP	1 (accepted only if it divides 12)	yes	R1-R6 =12	3_models/bert/src/fused_layer.cu:338
+OBELISK_FUSED_STOP_AFTER_WO	TEST_ONLY	off; fused_layer_check only	yes		test/3_models/bert/src/fused_layer_check.cu:340 test/3_models/bert/src/fused_layer_check.cu:341 test/3_models/bert/src/fused_layer_check.cu:342
+OBELISK_FUSED_V_LATE	PIP	on (only '0' disables)	yes	R1-R6 =0	3_models/bert/src/fused_layer.cu:155
+OBELISK_FUSED_WO_PERHEAD	PIP	on (only '0' disables)	yes	R1-R6 =0	3_models/bert/src/fused_layer.cu:133
+OBELISK_GELU_EXACT_SCALE	OPERATOR	off	yes	all rows, R8 value	1_blocks/gelu/src/gelu.cu:141
+OBELISK_GELU_HIDDEN	TEST_ONLY	off/unset	yes		test/1_blocks/gelu/src/gelu_check.cu:186
+OBELISK_GELU_L	TEST_ONLY	off/unset	yes		test/1_blocks/gelu/src/gelu_check.cu:199
+OBELISK_GELU_THOR31	INHERITED	off; THOR deg-31 o deg-27 GELU (also on under INHERITED)	no		1_blocks/gelu/src/gelu.cu:98
+OBELISK_HEINV_PAIR	HRC	on (only '0' disables)	yes	R1-R7 =0, R8 unset	1_blocks/softmax/src/softmax_l13.cu:700 1_blocks/softmax/src/softmax_l13.cu:701
+OBELISK_HE_INV_BTS_MIN_L	OPERATOR	auto: bn input level - 2 (minimum 4)	yes		1_blocks/softmax/src/softmax_l13.cu:358 1_blocks/softmax/src/softmax2_l13.cu:400
+OBELISK_HE_INV_DIAG	DIAG	off (-1)	yes		1_blocks/softmax/src/softmax_l13.cu:647
+OBELISK_HE_INV_SWEEP_L	TEST_ONLY	off/unset	yes		test/main.cu:284
+OBELISK_INHERITED	INHERITED	off; on = MOAI LN1/LN2, THOR or MOAI GELU, 4 full-width BTS, forced FFN re-derive (needs SWEEP_REMAINING=20)	no	R1-R4 (=1)	1_blocks/gelu/src/gelu.cu:98 3_models/bert/src/fused_layer.cu:175
+OBELISK_INH_CHECK_LAYER	TEST_ONLY	0; inh_block_check --moai-softmax layer	no		test/inherited/src/inh_block_check.cu:156
+OBELISK_INH_CHECK_SM_IN_SCALE	TEST_ONLY	1/32; inh_block_check --moai-softmax input scale	no		test/inherited/src/inh_block_check.cu:155
+OBELISK_INH_FFN_PRESCALE	INHERITED	16; prescale of the BTS after the FFN residual	no		3_models/bert/src/fused_layer.cu:191
+OBELISK_INH_GELU	INHERITED	thor; "moai" = MOAI gelu_v2 + FFN plan 21->10 (only with INHERITED)	no	R1-R4 (=moai)	3_models/bert/src/fused_layer.cu:211
+OBELISK_INH_LN_PRESCALE	INHERITED	16; prescale of the BTS after each MOAI LN	no		3_models/bert/src/fused_layer.cu:190
+OBELISK_INH_LN_VSCALE	INHERITED	1 (MOAI as published); c>0 inverts var/c, folds 1/sqrt(c) (accuracy only)	no	R1-R4 (=1)	1_blocks/layernorm/moai_ln/src/moai_ln.cu:35
+OBELISK_INH_MOAI_GELU_SNAP	INHERITED	off; MOAI per-term scale overwrite in moai_gelu (accuracy only)	no		1_blocks/gelu/moai_gelu/src/moai_gelu.cu:23
+OBELISK_INH_MOAI_SM_C	INHERITED	unset = MOAI per-layer c; block tests only	no		1_blocks/softmax/moai_softmax/src/moai_softmax.cu:108
+OBELISK_INH_MOAI_SM_PRESCALE	INHERITED	8; 1/P folded into the moai_softmax row sum before its bootstrap, padded query rows floored at 1/64 (bootstrap input range, moai_softmax/spec.md); 1 = MOAI as written (fails on the block-check fixture)	no		1_blocks/softmax/moai_softmax/src/moai_softmax.cu:95
+OBELISK_INH_SOFTMAX	INHERITED	sm1; "moai" = MOAI softmax_boot, layer 2 included (only with INHERITED)	no	R1-R4 (=moai)	3_models/bert/src/fused_layer.cu:212
+OBELISK_KS_CENSUS	DIAG	off	yes		tp/phantom-fhe/src/evaluate.cu:249
+OBELISK_KS_LEVEL_DUMP	DIAG	unset	yes		tp/phantom-fhe/src/eval_key_switch.cu:137
+OBELISK_KS_SUBSTEP	DIAG	off	yes		tp/phantom-fhe/src/eval_key_switch.cu:97
+OBELISK_LAYERNORM1_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/8_layernorm1/src/layernorm1_check.cu:137
+OBELISK_LN2WIDE_HI3500	OPERATOR	off (non-empty and not '0')	yes	all rows, R8 value	1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:116 test/3_models/bert/src/he_ln2_stage.cu:57
+OBELISK_LN2WIDE_L11	TEST_ONLY	off; single_layer test path only	yes		2_pipeline/single_layer/src/single_layer.cu:189 test/3_models/bert/src/he_ln2_stage.cu:28
+OBELISK_LN2WIDE_VSCALE	OPERATOR	128	yes		1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:346
+OBELISK_LN2_DC_TABLE	OPERATOR	unset	yes	all rows, R8 value	1_blocks/layernorm/bert_ln1/src/ln_common.cu:160
+OBELISK_LN2_DS	TEST_ONLY	off/unset	yes		test/2_pipeline/ffn/5_layernorm2/src/ffn_layernorm2_check.cu:72
+OBELISK_LN2_FUSE	TEST_ONLY	off/unset	yes		test/2_pipeline/ffn/5_layernorm2/src/ffn_layernorm2_check.cu:93
+OBELISK_LN2_NARROW_AB	TEST_ONLY	off/unset	yes		test/1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide_check.cu:175
+OBELISK_LN2_RBTS_PRESCALE	OPERATOR	16	yes		1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:605 1_blocks/layernorm/bert_ln2/src/bert_ln2_l2.cu:377
+OBELISK_LN2_USCALE	OPERATOR	6	yes	all rows, R8 value	1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:165 1_blocks/layernorm/bert_ln2/src/bert_ln2_l2.cu:123
+OBELISK_LN2_USCALE_TABLE	OPERATOR	unset (scalar uscale)	yes		1_blocks/layernorm/bert_ln1/src/ln_common.cu:115
+OBELISK_LN2_VAR_PRESCALE	OPERATOR	1 (off)	yes	all rows, R8 value	1_blocks/layernorm/bert_ln2/src/bert_ln2_l2.cu:314
+OBELISK_LN_TRACE	DIAG	off; moai_ln level trace	no		1_blocks/layernorm/moai_ln/src/moai_ln.cu:46
+OBELISK_MASK_ENC_DIAG	TEST_ONLY	off/unset	yes		test/1_blocks/softmax/src/softmax_check.cu:685
+OBELISK_MATMUL_PTCT_PROJ	TEST_ONLY	off/unset	yes		test/1_blocks/matmul_ptct/src/matmul_ptct_check.cu:219
+OBELISK_MATMUL_VANILLA	BASE_FUSED	off; any non-empty non-"0" = textbook encode+multiply_plain+add in matmul_ptct AND (added) matmul_ptct_accumulate	yes; extended here	R1 only (=1)	test/1_blocks/matmul_ptct/src/matmul_ptct_check.cu:439 test/1_blocks/matmul_ptct/src/matmul_ptct_check.cu:450 test/1_blocks/matmul_ptct/src/matmul_ptct_check.cu:461 1_blocks/matmul_ptct/src/matmul_ptct.cu:332
+OBELISK_MODDOWN_EXACT	LIBRARY	off (run.sh sets 1): exact centered ModDown	yes	all rows, R8 value	tp/phantom-fhe/src/rns_bconv.cu:720
+OBELISK_NTT_CENSUS	DIAG	off	yes		tp/phantom-fhe/src/evaluate.cu:259
+OBELISK_OP_DUMP	DIAG	unset	yes		tp/phantom-fhe/src/evaluate.cu:105
+OBELISK_QKT_COMPLEX	HRC	off (exactly "1" for the block; weight half-fold on any non-"0"; run.sh sets 1)	yes	R1-R7 =0, R8 =1	test/3_models/bert/src/fused_layer_check.cu:225 2_pipeline/attention/2_qkt/src/qkt.cu:63 test/2_pipeline/attention/2_qkt/src/qkt_check.cu:73
+OBELISK_QKT_CONSUME	PIP	on (only '0' disables)	yes	R1-R6 =0	2_pipeline/attention/2_qkt/src/qkt.cu:80
+OBELISK_QKT_ONESHOT	BASE_STRIDE	off (exactly "1"): QK^T rows rotate a fresh K copy by i*batch (real and complex paths)	no	R1-R2 (=1)	2_pipeline/attention/2_qkt/src/qkt.cu:52
+OBELISK_QKT_SCORE_CSV	DEAD	set by --qkt-score, read nowhere (hook removed)	yes		test/3_models/bert/src/bert_check.cu:1530 test/3_models/bert/src/bert_check.cu:1539 test/3_models/bert/src/bert_check.cu:1543 test/3_models/bert/src/bert_check.cu:1547
+OBELISK_RESCALE_ROUND	LIBRARY	off (run.sh sets 1): rounding rescale	yes	all rows, R8 value	tp/phantom-fhe/src/rns.cu:1167
+OBELISK_RESIDUAL_ADDITION_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/6_residual_addition/src/residual_addition_check.cu:98
+OBELISK_SELF_OUTPUT_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/5_self_output_projection/src/self_output_projection_check.cu:274
+OBELISK_SM1_DENOM64	OPERATOR	off	yes		1_blocks/softmax/src/softmax_l13.cu:287
+OBELISK_SM1_DENOM64_EXPC	OPERATOR	650	yes		1_blocks/softmax/src/softmax_l13.cu:298
+OBELISK_SM1_EXP_C	OPERATOR	0.45 (fallback; per-(layer,head) table softmax_exp_c.npy wins when present)	yes		1_blocks/softmax/src/softmax_l13.cu:267
+OBELISK_SM1_INV_EPSILON	OPERATOR	2^-15	yes		1_blocks/softmax/src/softmax_l13.cu:252
+OBELISK_SM2_EXPC_L2_SCALE	OPERATOR	unset = no layer-2 exp_c rescale (run.sh SM2FIX=1 sets per task)	yes	all rows, R8 value	1_blocks/softmax/src/softmax_exp_c_table.cu:34
+OBELISK_SM2_EXP_C	OPERATOR	256 (fallback; table wins)	yes		1_blocks/softmax/src/softmax2_l13.cu:238
+OBELISK_SM2_EXP_COEFFS	OPERATOR	unset = two-pass layer-2 exp fit (run.sh SM2FIX=1 sets the single-pass fit)	yes	all rows, R8 value	1_blocks/softmax/src/softmax2_l13.cu:211
+OBELISK_SM2_GS_BASIN	OPERATOR	final pass: 2 masked / 4 unmasked	yes		1_blocks/softmax/src/softmax2_l13.cu:1293
+OBELISK_SM2_GS_BASIN0	OPERATOR	non-final pass: 6 masked / 1 unmasked	yes		1_blocks/softmax/src/softmax2_l13.cu:1288
+OBELISK_SM2_GS_EPS	OPERATOR	final: 0.1 masked / 0.5 unmasked	yes		1_blocks/softmax/src/softmax2_l13.cu:1322
+OBELISK_SM2_GS_EPS0	OPERATOR	1e-2	yes		1_blocks/softmax/src/softmax2_l13.cu:1327
+OBELISK_SM2_HEINV_PAIR	HRC	off (exactly "1" enables; run.sh sets 1): layer-2 he_inv an/bn in one complex boot	yes	R1-R7 =0, R8 =1	1_blocks/softmax/src/softmax2_l13.cu:666
+OBELISK_SM2_HE_INV	OPERATOR	unset = Goldschmidt on the sum (any value selects he_inv)	yes		1_blocks/softmax/src/softmax2_l13.cu:1581
+OBELISK_SM2_INPUT_L	TEST_ONLY	off/unset	yes		test/1_blocks/softmax/src/softmax_check.cu:718
+OBELISK_SM2_INV_EPS_LOG2	OPERATOR	18 (masked path uses 2^-15 unless set)	yes		1_blocks/softmax/src/softmax2_l13.cu:354 1_blocks/softmax/src/softmax2_l13.cu:1455
+OBELISK_SM2_NUPDATE	OPERATOR	0 (one update_inv_D pass)	yes		1_blocks/softmax/src/softmax2_l13.cu:371
+OBELISK_SM2_OUTLIER_DIAG	TEST_ONLY	off/unset	yes		test/1_blocks/softmax/src/softmax_check.cu:855
+OBELISK_SM2_PARTIAL_BTS	OPERATOR	off (any value enables)	yes		1_blocks/softmax/src/softmax2_l13.cu:1065
+OBELISK_SM2_REALDATA_TASK	TEST_ONLY	sst2	yes		test/1_blocks/softmax/src/softmax_check.cu:936
+OBELISK_SM2_REALROW_DIAG	TEST_ONLY	off/unset	yes		test/1_blocks/softmax/src/softmax_check.cu:853 test/1_blocks/softmax/src/softmax_check.cu:869
+OBELISK_SM2_RENORM_DIV	OPERATOR	4	yes		1_blocks/softmax/src/softmax2_l13.cu:877 1_blocks/softmax/src/softmax2_l13.cu:972
+OBELISK_SM2_RENORM_EPS	OPERATOR	0.002	yes		1_blocks/softmax/src/softmax2_l13.cu:881 1_blocks/softmax/src/softmax2_l13.cu:976
+OBELISK_SM2_RENORM_GS_BTS_AT	OPERATOR	5	yes		1_blocks/softmax/src/softmax2_l13.cu:911 1_blocks/softmax/src/softmax2_l13.cu:1015
+OBELISK_SM2_RENORM_GS_ITERS	OPERATOR	8 (falls back to SOFTMAX_GS_ITERS)	yes		1_blocks/softmax/src/softmax2_l13.cu:903 1_blocks/softmax/src/softmax2_l13.cu:1009
+OBELISK_SM2_RENORM_HE_INV	OPERATOR	off (any value enables)	yes		1_blocks/softmax/src/softmax2_l13.cu:1025
+OBELISK_SM2_SIGMA_REAL	OPERATOR	off (exactly "1" enables; run.sh sets 1): layer-2 row sum real-projected	yes	all rows, R8 value	1_blocks/softmax/src/softmax2_l13.cu:665
+OBELISK_SM2_SINK_EXP_C	OPERATOR	0.001	yes		1_blocks/softmax/src/softmax2_l13.cu:294
+OBELISK_SM2_SINK_HEADS	OPERATOR	unset (no sink heads)	yes		1_blocks/softmax/src/softmax2_l13.cu:267
+OBELISK_SM2_STAGE_LOCALIZE	TEST_ONLY	off (any value)	yes		test/1_blocks/softmax/src/softmax_check.cu:1124
+OBELISK_SM2_SUMSCALE	OPERATOR	2 (falls back to SOFTMAX_SUMSCALE)	yes		1_blocks/softmax/src/softmax2_l13.cu:1252
+OBELISK_SM2_UPD_GS_BTS_AT	OPERATOR	0 (no mid-iteration boot)	yes		1_blocks/softmax/src/softmax2_l13.cu:1361
+OBELISK_SM2_UPD_GS_ITERS	OPERATOR	level budget	yes		1_blocks/softmax/src/softmax2_l13.cu:1358
+OBELISK_SMV_COMPLEX	HRC	off (any non-empty non-"0"; run.sh sets 1)	yes	R1-R7 =0, R8 =1	test/3_models/bert/src/fused_layer_check.cu:124 test/3_models/bert/src/fused_layer_check.cu:232 2_pipeline/attention/4_sm_v/src/sm_v.cu:40 test/2_pipeline/attention/4_sm_v/src/sm_v_check.cu:76 3_models/bert/src/bert_model.cu:93
+OBELISK_SMV_ONESHOT	BASE_STRIDE	off (exactly "1"): SM.V rows rotate a fresh V copy by i*batch (real and complex paths)	no	R1-R2 (=1)	2_pipeline/attention/4_sm_v/src/sm_v.cu:57
+OBELISK_SMV_RELIN_EVERY	OPERATOR	0 (deferred: one relin per output ct)	yes		2_pipeline/attention/4_sm_v/src/sm_v.cu:196
+OBELISK_SM_V_5DS_BTS_PROBS	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/4_sm_v/src/sm_v_check.cu:452
+OBELISK_SM_V_5DS_FRESH_PROBS	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/4_sm_v/src/sm_v_check.cu:512
+OBELISK_SM_V_5DS_ONLY	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/4_sm_v/src/sm_v_check.cu:472
+OBELISK_SM_V_5DS_REENCRYPT_PROBS	TEST_ONLY	off/unset	yes		test/2_pipeline/attention/4_sm_v/src/sm_v_check.cu:564
+OBELISK_SOFTMAX_5DS_ONLY	TEST_ONLY	off/unset	yes		test/1_blocks/softmax/src/softmax_check.cu:396
+OBELISK_SOFTMAX_BTS_SIGMA_ONLY	OPERATOR	off (any value enables)	yes		1_blocks/softmax/src/softmax_l13.cu:347 1_blocks/softmax/src/softmax2_l13.cu:389
+OBELISK_SOFTMAX_CHECK_LAYER	TEST_ONLY	off/unset	yes		test/1_blocks/softmax/src/softmax_check.cu:70
+OBELISK_SOFTMAX_GS_ITERS	OPERATOR	level budget, capped at 4 (renorm) / 3 (partial renorm)	yes		1_blocks/softmax/src/softmax_l13.cu:829 1_blocks/softmax/src/softmax_l13.cu:917 1_blocks/softmax/src/softmax2_l13.cu:905 1_blocks/softmax/src/softmax2_l13.cu:1011 1_blocks/softmax/src/softmax2_l13.cu:1114
+OBELISK_SOFTMAX_MASK_RENORM	OPERATOR	off (any value enables)	yes		1_blocks/softmax/src/softmax_l13.cu:1588
+OBELISK_SOFTMAX_MASK_REZERO	OPERATOR	off (any value enables)	yes		1_blocks/softmax/src/softmax2_l13.cu:1681 1_blocks/softmax/src/softmax_l13.cu:1604
+OBELISK_SOFTMAX_NO_ROW_RENORM	OPERATOR	off (any value, even '0', disables the renorm)	yes		1_blocks/softmax/src/softmax_l13.cu:880 1_blocks/softmax/src/softmax2_l13.cu:940
+OBELISK_SOFTMAX_OUTPUT_ALPHA	OPERATOR	0.01	yes		1_blocks/softmax/src/softmax_l13.cu:318 1_blocks/softmax/src/softmax2_l13.cu:332
+OBELISK_SOFTMAX_PARTIAL_RENORM	OPERATOR	off	yes		1_blocks/softmax/src/softmax2_l13.cu:1142 1_blocks/softmax/src/softmax_l13.cu:945
+OBELISK_SOFTMAX_PLAIN	OPERATOR	off	yes		1_blocks/softmax/src/softmax_l13.cu:951 1_blocks/softmax/src/softmax2_l13.cu:1148
+OBELISK_SOFTMAX_PREFOLD_RENORM	OPERATOR	on with a padding mask (only '0' disables)	yes		1_blocks/softmax/src/softmax_l13.cu:889
+OBELISK_SOFTMAX_SUMSCALE	OPERATOR	2	yes		1_blocks/softmax/src/softmax2_l13.cu:1255 1_blocks/softmax/src/softmax_l13.cu:1052
+OBELISK_SOFTMAX_TARGET_L	OPERATOR	3	yes		2_pipeline/attention/attention_full/src/attention_full.cu:27 3_models/bert/src/fused_layer.cu:104
+OBELISK_SOFTMAX_USE_SM2BLOCK	TEST_ONLY	off/unset	yes		test/1_blocks/softmax/src/softmax_check.cu:231
+OBELISK_SSE	SECURITY	unset or anything but "0" = ON (main secret HW 4096 + ephemeral HW 64 at ModRaise); "0" = sparse HW 192	yes	all rows, R8 value	client/test/test_params.cu:44 client/test/test_params.cu:46 client/test/test_params.cu:48 client/src/ckks_params.cu:86
+OBELISK_STEP_DUMP	DIAG	unset	yes		tp/phantom-fhe/src/evaluate.cu:39
+OBELISK_STEP_PRELOAD	DIAG	off; weights built and deferred residual file read before the layer timer	no	optional measurement prefix, all rows alike	test/3_models/bert/src/bert_check.cu:515
+OBELISK_STEP_TRACE_CSV	OTHER_OPT	unset (required only by BTS_KEY_PRUNE=v2|v3)	yes		1_blocks/bts/src/bts.cu:403
+OBELISK_SWEEP_ALPHA	BUDGET	unset = alpha 5; 1..20 sets the special-prime count	yes	R1-R5 (=1)	client/src/ckks_params.cu:49
+OBELISK_SWEEP_REMAINING	BUDGET	unset = remaining_level 15 (L=16); 1..24 sets remaining (= L-1), BTS total_level follows	yes	R1-R5 (=20)	1_blocks/bts/src/bts.cu:282 client/src/ckks_params.cu:44
+OBELISK_TABLE3	DIAG	off; per-op [table3] rows (device syncs)	no		1_blocks/layernorm/bert_ln2_wide/src/bert_ln2_wide.cu:43 1_blocks/layernorm/bert_ln2/src/bert_ln2_l2.cu:42 3_models/bert/src/fused_layer.cu:258
