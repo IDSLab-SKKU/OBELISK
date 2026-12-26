@@ -47,7 +47,7 @@ Correct predictions with the default configuration:
 | RTE | 183 | 200 / 277 | 201 | 274 |
 | MRPC | 224 | 360 / 408 (F1 91.67) | 358 (F1 91.35) | 406 |
 
-Keys are random, so another run can differ on a few inputs. Server time per layer (median): 1,009 s on an RTX 3090, 522 to 591 s on an RTX 4090, 312 to 319 s on an RTX 5090, 314 s on an RTX PRO 6000.
+Keys are random, so another run can differ on a few inputs. Server time per layer (median): 1,009 s on an RTX 3090, 522 to 591 s on an RTX 4090, 558 s on an L40S, 312 to 319 s on an RTX 5090, 314 s on an RTX PRO 6000.
 
 ## Client and server
 
